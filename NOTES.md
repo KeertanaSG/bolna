@@ -9,7 +9,13 @@ One feature, opt-in per agent (`task_config.expressive_delivery: true`), plus on
   [feature](https://github.com/KeertanaSG/bolna/blob/takehome/expressive-delivery/tests/test_expressive_delivery.py),
   [web fix](https://github.com/KeertanaSG/bolna/blob/takehome/expressive-delivery/tests/test_web_output_handler_duration.py)).
 - **Audio and the interrupted turn:** `demo/clips/` in this zip (also
-  [on the branch](https://github.com/KeertanaSG/bolna/tree/takehome/expressive-delivery/demo/clips)).
+  [on the branch](https://github.com/KeertanaSG/bolna/tree/takehome/expressive-delivery/demo/clips)). Each clip is a
+  simulated call through bolna's real pipeline, with a `.json` trace next to it.
+  - `moment_A_*` and `moment_B_*`: Hinglish, a lender's EMI reminder (both moments, before and after).
+  - `moment_A_en_*`: English, a different agent, scenario (a power company's overdue bill) and voices. The bad line
+    is tagged `cant_hear`. "What does an estimated reading mean?" got no tag: it's a plain question, not "I didn't
+    follow", so I left the guide alone rather than loosen it.
+  - `interrupted_B_after.wav` + `interrupted_turn.md`: the interrupted turn, as text.
 
 ## Which moments, and why
 Both are everyday on Indian outbound calls, costly when wrong, and beyond a keyword rule: the right delivery depends
