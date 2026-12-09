@@ -2,7 +2,7 @@
 
 One feature, opt-in per agent (`task_config.expressive_delivery: true`), plus one small, separate bolna bug fix.
 Clips and the interrupted turn are in `demo/clips/`; the full write-up is in `NOTES_DETAILS.md`.
-Tests: `pytest tests/test_expressive_delivery.py tests/test_web_output_handler_duration.py`
+Tests, from the repo root: `pytest tests/test_expressive_delivery.py tests/test_web_output_handler_duration.py`
 
 ## Which moments, and why
 Both are everyday on Indian outbound calls, costly when wrong, and beyond a keyword rule: the right delivery depends
@@ -37,6 +37,8 @@ on *why* the caller said it.
   `turn_id` / `response_uid`. Fixed in its own commit, with a test.
 
 ## What's still unsolved
+- **Only tested with Claude Haiku 5.5**, a small, fast model, because it was the only LLM I had access to for this. The
+  accuracy numbers are Haiku's; larger models weren't tried. Nothing in the design depends on a particular model.
 - Defaults are mild on purpose and need tuning by ear; `<emotion>` showed no measurable effect.
 - The state comes from words only, so a caller who *sounds* rushed isn't caught. Pace matching is the next step.
 - Someone else's hardship is sometimes read as the caller's distress (about 5–7% on that look-alike).

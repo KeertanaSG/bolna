@@ -298,7 +298,7 @@ for anyone testing it:
 pytest tests/test_expressive_delivery.py tests/test_web_output_handler_duration.py
 ```
 
-That runs 44 tests: the 36 feature tests, and the web-handler file (7 existing tests plus 1 new one for the fix).
+Run it from the repo root: the async tests rely on `asyncio_mode = "auto"` in `pyproject.toml`. That runs 44 tests: the 36 feature tests, and the web-handler file (7 existing tests plus 1 new one for the fix).
 
 - **Header and cues:** every two-way split, one-character chunks, 600 random splits, unknown/neutral/unclosed
   headers, a cue cut off at the end of a reply.
@@ -318,6 +318,10 @@ unchanged, the 12 pipeline, voice and interruption tests fail. The full suite pa
 
 ## 11. Limits, honestly
 
+- **Only tested with Claude Haiku 5.5.** It was the only LLM I had access to for this take-home, so every number here
+  (recall, false positives, latency) is Haiku's. Haiku is small and fast, which suits a voice turn, but larger models
+  weren't tried and might separate the look-alike cases better. The design itself is model-agnostic: the LLM only
+  writes one header, and any model behind bolna's wrappers can do that.
 - **The voice changes are deliberately mild.** The tags clearly work, but the defaults (0.85–1.12) are a judgment
   call between audible and overdone. They are one config change per agent, and need tuning by ear on real calls.
 - **`<emotion>` isn't used**, since it made no measurable difference in the spike.
