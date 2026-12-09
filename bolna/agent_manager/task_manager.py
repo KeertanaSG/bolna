@@ -173,6 +173,7 @@ from ..helpers.tts_audio_monitor import TtsAudioMonitor
 from ..helpers.tts_clips import clip_pieces, load_fixed_line_clip, recall_clip, render_clip, wire_seconds
 from ..helpers.tts_response_cache import Capture, TtsResponseCache
 from ..helpers.observable_variable import ObservableVariable
+from ..helpers import expressive_delivery
 from bolna.models import MemoryVariable, S2SConfig, WebSearchConfig, tts_render_settings
 from bolna.helpers.web_search import SEARCH_UNAVAILABLE, run_web_search
 from bolna.helpers.call_memory import CallMemory
@@ -727,6 +728,7 @@ class TaskManager(BaseManager):
         self._synthesis_awaiting_first_audio = False
         self._response_turn_id = 0
         self._turn_msg_map = {}  # turn_id → assistant message dict ref in _messages
+        self._delivery_timelines = {}  # turn_id → reply's delivery timeline: heard text accounts for beats and pace
         self._pending_assistant_history = {}  # sequence_id -> {content, turn_id, response_uid}
         # response_uid -> the text the synthesizer rendered before a request of that reply failed
         self._rendered_before_failure = {}
@@ -2762,6 +2764,7 @@ class TaskManager(BaseManager):
         notes = "### Note:\n"
         if self._is_conversation_task() and self.use_fillers:
             notes += f"1.{FILLER_PROMPT}\n"
+        notes = self._with_delivery_guide(notes)
         return f"{enriched_prompt}\n{notes}\n{DATE_PROMPT.format(today, current_time, current_timezone)}"
 
     async def load_prompt(self, assistant_name, task_id, local, **kwargs):
@@ -2831,6 +2834,7 @@ class TaskManager(BaseManager):
             if self._is_conversation_task() and self.use_fillers:
                 notes = "### Note:\n"
                 notes += f"1.{FILLER_PROMPT}\n"
+            notes = self._with_delivery_guide(notes)
 
             final_prompt = f"\n## Agent Prompt:\n\n{enriched_prompt}\n{notes}\n\n## Transcript:\n"
             self.prompts["system_prompt"] = final_prompt
@@ -2860,6 +2864,7 @@ class TaskManager(BaseManager):
                 if self._is_conversation_task() and self.use_fillers:
                     notes = "### Note:\n"
                     notes += f"1.{FILLER_PROMPT}\n"
+                notes = self._with_delivery_guide(notes)
                 self.multilingual_prompts[lang_code] = f"\n## Agent Prompt:\n\n{enriched}\n{notes}\n\n## Transcript:\n"
             logger.info(f"Loaded multilingual prompts for languages: {list(self.multilingual_prompts.keys())}")
 
@@ -2903,6 +2908,28 @@ class TaskManager(BaseManager):
             elif task_type == "summarization":
                 return {"system_prompt": SUMMARIZATION_PROMPT}
         return prompt
+
+    def _expressive_delivery_on(self):
+        """Opt-in per agent (task_config.expressive_delivery), voice calls only."""
+        config = getattr(self, "conversation_config", None) or {}
+        return (config.get("expressive_delivery") is True and self._is_conversation_task()
+                and not getattr(self, "turn_based_conversation", False))
+
+    def _delivery_policy(self):
+        if getattr(self, "_delivery_policy_cache", None) is None:
+            overrides = (getattr(self, "conversation_config", None) or {}).get("delivery_policy")
+            self._delivery_policy_cache = expressive_delivery.load_policy(overrides)
+        return self._delivery_policy_cache
+
+    def _with_delivery_guide(self, notes):
+        """The notes plus the caller-state guide, when delivery is on and every voice in the pool can perform it."""
+        if not self._expressive_delivery_on():
+            return notes
+        synth = self.tools.get("synthesizer")
+        voices = list(synth.synthesizers.values()) if isinstance(synth, SynthesizerPool) else [synth]
+        if not all(getattr(voice, "renders_delivery", lambda: False)() for voice in voices):
+            return notes
+        return (notes or "### Note:\n") + expressive_delivery.prompt_guide()
 
     def __process_stop_words(self, text_chunk, meta_info):
         # THis is to remove stop words. Really helpful in smaller 7B models
@@ -3104,6 +3131,15 @@ class TaskManager(BaseManager):
             if text and text.strip():
                 return text
         return ""
+
+    def _delivery_heard_chars(self, turn_id, heard_dur, total_dur, text_len):
+        """Characters heard after heard_dur of a reply with delivery (beats silent, slow parts slower), or None."""
+        timeline = self._delivery_timelines.get(turn_id)
+        if not timeline or all(speed == 1.0 and not pause for _, speed, pause in timeline):
+            return None
+        chars = expressive_delivery.heard_chars(timeline, heard_dur, total_dur)
+        # The timeline counts characters as history joins them, so its count indexes the stored reply directly.
+        return None if chars is None else min(text_len, chars)
 
     def estimate_played_text_for_time(self, pending_chunks, actual_play_time):
         """Credit whole chunks that fit in actual_play_time, then a word-trimmed proportional
@@ -3341,7 +3377,13 @@ class TaskManager(BaseManager):
 
                             if proportion > 0 and full_text.strip():
                                 char_count = int(len(full_text.strip()) * proportion)
-                                if char_count < len(full_text.strip()):
+                                timed = self._delivery_heard_chars(t_id, heard_dur, total_dur, len(full_text.strip()))
+                                if timed is not None:  # a cut inside a beat lands between words: none half-spoken
+                                    char_count, text = timed, full_text.strip()
+                                on_word_boundary = timed is not None and (
+                                    text[timed : timed + 1] in ("", " ") or text[timed - 1 : timed] == " "
+                                )
+                                if char_count < len(full_text.strip()) and not on_word_boundary:
                                     partial_text = self._trim_partial_to_complete_words(full_text.strip()[:char_count])
                                     char_count = len(partial_text)
                                 response_heard = full_text.strip()[:char_count]
@@ -4906,6 +4948,17 @@ class TaskManager(BaseManager):
 
         llm_messages = with_prompt_transcript(messages) if self.prompt_transcript_due() else messages
 
+        # The header and any cue come off each chunk; only words go on, the delivery rides in meta_info to the voice.
+        reply_delivery = (
+            expressive_delivery.ReplyDelivery(policy=self._delivery_policy()) if self._expressive_delivery_on() else None
+        )
+        meta_info.pop("delivery", None)
+        meta_info.pop("caller_state", None)
+        if reply_delivery is not None and meta_info.get("turn_id") is not None:
+            for stale in list(self._delivery_timelines)[:-3]:
+                self._delivery_timelines.pop(stale, None)  # an interruption only ever reconciles a recent turn
+            self._delivery_timelines[meta_info["turn_id"]] = reply_delivery.timeline
+
         try:
             # The transcript goes to the LLM only: `messages` is written back into history below.
             async for llm_message in self.tools["llm_agent"].generate(
@@ -5126,6 +5179,8 @@ class TaskManager(BaseManager):
                     if latency:
                         fc_latency_dict = latency.model_dump()
                         textual_response = data.textual_response if hasattr(data, "textual_response") else None
+                        if textual_response and reply_delivery is not None:  # pre-tool-call words arrive whole
+                            textual_response = expressive_delivery.strip_cues(textual_response) or None
                         self._stamp_llm_latency_dict(
                             fc_latency_dict,
                             meta_info,
@@ -5197,7 +5252,18 @@ class TaskManager(BaseManager):
                     else:
                         self.llm_latencies.turn_latencies.append(latency_dict)
 
-                llm_response += " " + data
+                if reply_delivery is not None and isinstance(data, str):
+                    segments = reply_delivery.feed(data, final=bool(end_of_llm_stream))
+                    data = expressive_delivery.words(segments)
+                    if reply_delivery.state:
+                        meta_info["caller_state"] = reply_delivery.state
+                    if expressive_delivery.is_plain(segments):
+                        meta_info.pop("delivery", None)  # sounds as it always has: nothing changes downstream
+                    else:
+                        meta_info["delivery"] = expressive_delivery.to_meta(segments)
+
+                if data or reply_delivery is None:  # a chunk that was only a held cue adds no stray space
+                    llm_response += " " + data
 
                 logger.info(f"Got a response from LLM {llm_response}")
                 if end_of_llm_stream:
@@ -5240,6 +5306,8 @@ class TaskManager(BaseManager):
             raise
         except Exception as e:
             raise LLMError(str(e), provider=self.llm_config.get("provider"), model=self.llm_config.get("model")) from e
+        finally:
+            meta_info.pop("delivery", None)  # never leaks into the next reply's chunks
 
         filler_message = compute_function_pre_call_message(
             meta_info.get("detected_language") or self.language, function_tool, function_tool_message
@@ -5302,6 +5370,8 @@ class TaskManager(BaseManager):
         # Stamp full response text on the last LLM turn entry (new field, no existing fields changed)
         if llm_response.strip() and self.llm_latencies.turn_latencies:
             self.llm_latencies.turn_latencies[-1]["response_text"] = llm_response.strip()
+            if reply_delivery is not None:  # its own field: product data, never part of a transcript
+                self.llm_latencies.turn_latencies[-1]["caller_state"] = reply_delivery.state or expressive_delivery.NEUTRAL
 
         # Only __listen_synthesizer clears this on the success path, and a silent turn never
         # reaches it, leaving every silence-recovery branch in __check_for_completion gated off.
@@ -8400,6 +8470,8 @@ class TaskManager(BaseManager):
             return None
         if not meta_info.get("end_of_llm_stream") or not text or not text.strip():
             return None
+        if meta_info.get("delivery"):
+            return None  # the cache keys on words: a cached plain rendering would drop the delivery
         wire_format = self.__fixed_line_wire_format()
         synth = self.tools["synthesizer"]
         voice_identity = self.fixed_line_voices.get(synth.active_label if isinstance(synth, SynthesizerPool) else None)

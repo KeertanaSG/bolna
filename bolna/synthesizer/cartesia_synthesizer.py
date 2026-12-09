@@ -11,6 +11,7 @@ from websockets.exceptions import InvalidHandshake
 
 from .stream_synthesizer import StreamSynthesizer
 from bolna.constants import CARTESIA_VOLUME_MAX, CARTESIA_VOLUME_MIN, CARTESIA_VOLUME_MODELS
+from bolna.helpers import expressive_delivery
 from bolna.helpers.logger_config import configure_logger
 from bolna.helpers.ssl_context import get_ssl_context
 from bolna.helpers.utils import cartesia_supports_pronunciation_dict
@@ -75,6 +76,8 @@ class CartesiaSynthesizer(StreamSynthesizer):
         self.ws_request_id = None
         # end_of_llm_stream sent on the current context → the next push must open a fresh one.
         self.context_finalized = False
+        # What the open context speaks at, so a delivery tag goes out only when a value changes.
+        self._delivery_state = self._initial_delivery_state()
 
     def get_sleep_time(self):
         return 0.01
@@ -104,8 +107,29 @@ class CartesiaSynthesizer(StreamSynthesizer):
             self._update_context(meta_info)
         self.context_finalized = meta_info.get("end_of_llm_stream", False)
 
+    def renders_delivery(self):
+        """Sonic-3 models take inline <speed>, <volume>, <break> and <emotion> tags mid-transcript."""
+        return self.model in CARTESIA_VOLUME_MODELS
+
+    def _delivery_volume(self):
+        return self.volume if self.model in CARTESIA_VOLUME_MODELS else None
+
+    def _initial_delivery_state(self):
+        return expressive_delivery.cartesia_initial_state(float(self.speed or 1.0), self._delivery_volume())
+
+    def _render_delivery(self, text, meta_info):
+        segments = expressive_delivery.from_meta(meta_info.get("delivery"))  # words changed since (stop words): plain
+        if not segments or not self.renders_delivery() or expressive_delivery.words(segments) != (text or ""):
+            return text
+        rendered, self._delivery_state = expressive_delivery.render_cartesia(
+            segments, float(self.speed or 1.0), self._delivery_volume(), self._delivery_state
+        )
+        return rendered
+
     def _update_context(self, meta_info):
         self.context_id = str(uuid.uuid4())
+        # A new context starts at the generation_config every frame carries.
+        self._delivery_state = self._initial_delivery_state()
         self.turn_id = meta_info.get("turn_id", 0)
         self.sequence_id = meta_info.get("sequence_id", 0)
         logger.info(

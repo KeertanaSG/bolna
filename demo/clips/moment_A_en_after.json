@@ -1,0 +1,98 @@
+{
+ "wav": "demo/clips/moment_A_en_after.wav",
+ "turns": [
+  {
+   "caller": "Yeah, this is Sam. What's up?",
+   "started": 7.37,
+   "seconds": 1.81
+  },
+  {
+   "caller": "Sorry, you're cutting out. I only caught every other word there.",
+   "started": 28.97,
+   "seconds": 3.76
+  },
+  {
+   "caller": "Okay, you're clear now. But what does an estimated reading mean? Why is it so high?",
+   "started": 44.14,
+   "seconds": 5.39
+  },
+  {
+   "caller": "Got it. Just text me the link.",
+   "started": 65.48,
+   "seconds": 2.37
+  }
+ ],
+ "states": [
+  null,
+  "cant_hear",
+  null,
+  null
+ ],
+ "clears": [],
+ "llm_wrote": [
+  "Thanks, Sam. Your March bill is $142.60,due this Friday. It's higher than usual becausewe couldn't access the meter, so it was based on anestimate. Your next bill will correct it once the meter isread. Would you like to pay today by card,get a payment link by text, or set up athree-month plan?",
+  "<<cant_hear>> Sorry about that, Sam. Your Marchbill is $142.60, due this Friday. Would you like to payby card now, or get a text link?",
+  "We couldn't get access to your meter in March, so weestimated how much power you used. The estimatecame out high, and your next bill will adjust it oncesomeone reads the meter. Would you like to paythe $142.60 by card, or should I text you alink?",
+  "Sure, I'll text you a payment link for the$142.60. Is the number ending in yourphone on file the best one to use?"
+ ],
+ "voice": [
+  "Hi, is this Sam? This is Jess from Brightway Energy, calling about your March electricity bill.",
+  "Thanks, Sam. Your March bill is $142.60,",
+  "due this Friday. It's higher than usual because",
+  "we couldn't access the meter, so it was based on an",
+  "estimate. Your next bill will correct it once the meter is",
+  "read. Would you like to pay today by card,",
+  "get a payment link by text, or set up a",
+  "three-month plan?",
+  "<speed ratio=\"0.85\"/><volume ratio=\"1.35\"/>Sorry about that, Sam. Your March",
+  "bill is $142.60, due this Friday. <break time=\"300ms\"/>Would you like to pay",
+  "by card now, or get a text link?",
+  "We couldn't get access to your meter in March, so we",
+  "estimated how much power you used. The estimate",
+  "came out high, and your next bill will adjust it once",
+  "someone reads the meter. Would you like to pay",
+  "the $142.60 by card, or should I text you a",
+  "link?",
+  "Sure, I'll text you a payment link for the",
+  "$142.60. Is the number ending in your",
+  "phone on file the best one to use?"
+ ],
+ "history": [
+  {
+   "role": "assistant",
+   "content": "Hi, is this Sam? This is Jess from Brightway Energy, calling about your March electricity bill."
+  },
+  {
+   "role": "user",
+   "content": "Yeah, this is Sam. What's up?"
+  },
+  {
+   "role": "assistant",
+   "content": " Thanks, Sam. Your March bill is $142.60, due this Friday. It's higher than usual because we couldn't access the meter, so it was based on an estimate. Your next bill will correct it once the meter is read. Would you like to pay today by card, get a payment link by text, or set up a three-month plan?"
+  },
+  {
+   "role": "user",
+   "content": "Sorry, you're cutting out. I only caught every other word there."
+  },
+  {
+   "role": "assistant",
+   "content": " Sorry about that, Sam. Your March bill is $142.60, due this Friday. Would you like to pay by card now, or get a text link?"
+  },
+  {
+   "role": "user",
+   "content": "Okay, you're clear now. But what does an estimated reading mean? Why is it so high?"
+  },
+  {
+   "role": "assistant",
+   "content": " We couldn't get access to your meter in March, so we estimated how much power you used. The estimate came out high, and your next bill will adjust it once someone reads the meter. Would you like to pay the $142.60 by card, or should I text you a link?"
+  },
+  {
+   "role": "user",
+   "content": "Got it. Just text me the link."
+  },
+  {
+   "role": "assistant",
+   "content": " Sure, I'll text you a payment link for the $142.60. Is the number ending in your phone on file the best one to use?"
+  }
+ ]
+}

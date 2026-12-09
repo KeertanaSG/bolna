@@ -1,0 +1,87 @@
+{
+ "wav": "demo/clips/moment_A_before.wav",
+ "turns": [
+  {
+   "caller": "Haan bolo.",
+   "started": 9.29,
+   "seconds": 0.56
+  },
+  {
+   "caller": "Hello? Aapki awaaz kat rahi hai, kuch clear nahi aaya.",
+   "started": 27.62,
+   "seconds": 3.11
+  },
+  {
+   "caller": "Haan, ab aa raha hai. Par ye EMI kis cheez ki hai? Main samjha nahi.",
+   "started": 49.1,
+   "seconds": 3.81
+  },
+  {
+   "caller": "Achha, theek hai. UPI link bhej do.",
+   "started": 69.97,
+   "seconds": 3.07
+  }
+ ],
+ "states": [],
+ "clears": [],
+ "voice": [
+  "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha.",
+  "Rahul ji, aapki personal loan ki EMI Rs.",
+  "8,500 is mahine ki 15 tarikh ko due hai.",
+  "Kya aap is payment ke liye UPI, SMS payment link, ya",
+  "due date badalne ke baare mein baat karna",
+  "chahenge?",
+  "Rahul ji, awaaz thodi kat rahi hai,",
+  "main dobara boli? EMI Rs. 8,500 hai, aur",
+  "15 tarikh ko due hai. Aap UPI, SMS payment link, ya",
+  "due date badalne ke baare mein baat karna",
+  "chahenge?",
+  "Rahul ji, ye aapke personal loan ki monthly EMI",
+  "hai, jo Sahayak Finance ka hai. Rs. 8,500",
+  "is mahine ki 15 tarikh ko due hai. Kya",
+  "main UPI ya SMS payment link ke baare mein",
+  "batau?",
+  "Theek hai Rahul ji, main aapke registered number",
+  "par UPI payment link bhej rahi hoon. Rs. 8,500",
+  "ki EMI ke liye hai. Kuch aur madad",
+  "chahiye?"
+ ],
+ "history": [
+  {
+   "role": "assistant",
+   "content": "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha."
+  },
+  {
+   "role": "user",
+   "content": "Haan bolo."
+  },
+  {
+   "role": "assistant",
+   "content": " Rahul ji, aapki personal loan ki EMI Rs. 8,500 is mahine ki 15 tarikh ko due hai. Kya aap is payment ke liye UPI, SMS payment link, ya due date badalne ke baare mein baat karna chahenge?"
+  },
+  {
+   "role": "user",
+   "content": "Hello? Aapki awaaz kat rahi hai, kuch clear nahi aaya."
+  },
+  {
+   "role": "assistant",
+   "content": " Rahul ji, awaaz thodi kat rahi hai, main dobara boli? EMI Rs. 8,500 hai, aur 15 tarikh ko due hai. Aap UPI, SMS payment link, ya due date badalne ke baare mein baat karna chahenge?"
+  },
+  {
+   "role": "user",
+   "content": "Haan, ab aa raha hai. Par ye EMI kis cheez ki hai? Main samjha nahi."
+  },
+  {
+   "role": "assistant",
+   "content": " Rahul ji, ye aapke personal loan ki monthly EMI hai, jo Sahayak Finance ka hai. Rs. 8,500 is mahine ki 15 tarikh ko due hai. Kya main UPI ya SMS payment link ke baare mein batau?"
+  },
+  {
+   "role": "user",
+   "content": "Achha, theek hai. UPI link bhej do."
+  },
+  {
+   "role": "assistant",
+   "content": " Theek hai Rahul ji, main aapke registered number par UPI payment link bhej rahi hoon. Rs. 8,500 ki EMI ke liye hai. Kuch aur madad chahiye?"
+  }
+ ]
+}

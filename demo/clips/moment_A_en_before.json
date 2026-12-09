@@ -1,0 +1,92 @@
+{
+ "wav": "demo/clips/moment_A_en_before.wav",
+ "turns": [
+  {
+   "caller": "Yeah, this is Sam. What's up?",
+   "started": 6.67,
+   "seconds": 1.58
+  },
+  {
+   "caller": "Sorry, you're cutting out. I only caught every other word there.",
+   "started": 30.47,
+   "seconds": 3.44
+  },
+  {
+   "caller": "Okay, you're clear now. But what does an estimated reading mean? Why is it so high?",
+   "started": 50.46,
+   "seconds": 5.9
+  },
+  {
+   "caller": "Got it. Just text me the link.",
+   "started": 77.37,
+   "seconds": 2.37
+  }
+ ],
+ "states": [],
+ "clears": [],
+ "llm_wrote": [],
+ "voice": [
+  "Hi, is this Sam? This is Jess from Brightway Energy, calling about your March electricity bill.",
+  "Thanks for confirming, Sam. Your March bill is",
+  "$142.60, and it's now overdue, with a due date of this",
+  "Friday. It's higher than usual because",
+  "we couldn't access your meter, so it",
+  "was based on an estimated reading. Your next bill will correct",
+  "that once the meter is read.\n\nWould you like to pay",
+  "by card now, get a payment link by text, or set up a",
+  "three-month payment plan?",
+  "Sorry about that, Sam. Your March bill is",
+  "$142.60 and it's overdue, due this",
+  "Friday. Would you like to pay by card",
+  "now, get a text with a payment link, or set",
+  "up a three-month plan?",
+  "An estimated reading means we couldn't",
+  "access your meter that month, so we estimated",
+  "how much electricity you used. The estimate can",
+  "run high, and your next bill will adjust it once",
+  "we read the meter. Would you like to pay",
+  "the $142.60 now by card, get a payment link by text, or set",
+  "up a three-month plan?",
+  "Sounds good, Sam. I'll text you a payment link",
+  "for the $142.60 now. Is the number ending in",
+  "your phone the best one to use?"
+ ],
+ "history": [
+  {
+   "role": "assistant",
+   "content": "Hi, is this Sam? This is Jess from Brightway Energy, calling about your March electricity bill."
+  },
+  {
+   "role": "user",
+   "content": "Yeah, this is Sam. What's up?"
+  },
+  {
+   "role": "assistant",
+   "content": " Thanks for confirming, Sam. Your March bill is $142.60, and it's now overdue, with a due date of this Friday. It's higher than usual because we couldn't access your meter, so it was based on an estimated reading. Your next bill will correct that once the meter is read.\n\nWould you like to pay by card now, get a payment link by text, or set up a three-month payment plan?"
+  },
+  {
+   "role": "user",
+   "content": "Sorry, you're cutting out. I only caught every other word there."
+  },
+  {
+   "role": "assistant",
+   "content": " Sorry about that, Sam. Your March bill is $142.60 and it's overdue, due this Friday. Would you like to pay by card now, get a text with a payment link, or set up a three-month plan?"
+  },
+  {
+   "role": "user",
+   "content": "Okay, you're clear now. But what does an estimated reading mean? Why is it so high?"
+  },
+  {
+   "role": "assistant",
+   "content": " An estimated reading means we couldn't access your meter that month, so we estimated how much electricity you used. The estimate can run high, and your next bill will adjust it once we read the meter. Would you like to pay the $142.60 now by card, get a payment link by text, or set up a three-month plan?"
+  },
+  {
+   "role": "user",
+   "content": "Got it. Just text me the link."
+  },
+  {
+   "role": "assistant",
+   "content": " Sounds good, Sam. I'll text you a payment link for the $142.60 now. Is the number ending in your phone the best one to use?"
+  }
+ ]
+}

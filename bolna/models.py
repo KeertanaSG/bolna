@@ -1190,6 +1190,10 @@ class ToolsChainModel(BaseModel):
 
 
 class ConversationConfig(BaseModel):
+    # The LLM names the caller's state (hurried, distressed, annoyed, can't hear, confused) and the voice follows a
+    # per-agent policy for it (helpers/expressive_delivery). delivery_policy overrides the default per state.
+    expressive_delivery: Optional[bool] = False
+    delivery_policy: Optional[dict] = None
     optimize_latency: Optional[bool] = True  # This will work on in conversation
     hangup_after_silence: Optional[int] = 20
     # [silence] re-prompts per silence period; None uses DEFAULT_MAX_SILENCE_REPEATS, 0 turns them off

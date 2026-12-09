@@ -181,9 +181,8 @@ class StreamSynthesizer(BaseSynthesizer):
         self._on_push(meta_info, text)
 
         end_of_llm_stream = meta_info.get("end_of_llm_stream", False)
-        self.sender_task = asyncio.create_task(
-            self.sender(self._sender_text(text), meta_info.get("sequence_id"), end_of_llm_stream)
-        )
+        payload = self._sender_text(self._render_delivery(text, meta_info))
+        self.sender_task = asyncio.create_task(self.sender(payload, meta_info.get("sequence_id"), end_of_llm_stream))
         self.text_queue.append(meta_info)
 
     def _stamp_turn_start(self, meta_info):
@@ -231,6 +230,14 @@ class StreamSynthesizer(BaseSynthesizer):
 
     def _sender_text(self, text):
         """Provider-specific hook: the text handed to sender(). Unchanged by default."""
+        return text
+
+    def renders_delivery(self):
+        """Whether this voice performs expressive delivery (helpers/expressive_delivery). Off by default."""
+        return False
+
+    def _render_delivery(self, text, meta_info):
+        """Provider hook: the chunk with meta_info["delivery"] in the voice's own controls. Plain words by default."""
         return text
 
     # ------------------------------------------------------------------

@@ -1,0 +1,88 @@
+{
+ "wav": "demo/clips/moment_A_after.wav",
+ "turns": [
+  {
+   "caller": "Haan bolo.",
+   "started": 8.27,
+   "seconds": 0.6
+  },
+  {
+   "caller": "Hello? Aapki awaaz kat rahi hai, kuch clear nahi aaya.",
+   "started": 24.33,
+   "seconds": 3.44
+  },
+  {
+   "caller": "Haan, ab aa raha hai. Par ye EMI kis cheez ki hai? Main samjha nahi.",
+   "started": 43.52,
+   "seconds": 5.25
+  },
+  {
+   "caller": "Achha, theek hai. UPI link bhej do.",
+   "started": 65.94,
+   "seconds": 2.93
+  }
+ ],
+ "states": [
+  null,
+  "cant_hear",
+  "confused",
+  null
+ ],
+ "clears": [],
+ "voice": [
+  "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha.",
+  "Rahul ji, aapki personal loan ki EMI",
+  "Rs. 8,500 is mahine ki 15 tarikh ko due hai.",
+  "Kya aap aaj UPI se pay kar paayenge, ya",
+  "main SMS par payment link bhej doon?",
+  "<speed ratio=\"0.85\"/><volume ratio=\"1.35\"/>Rahul ji, aapki EMI Rs. 8,500",
+  "hai, 15 tarikh ko due hai. Aap UPI se pay",
+  "kar sakte hain, ya main SMS par payment",
+  "link bhej doon?",
+  "<speed ratio=\"0.85\"/>Ye aapke personal loan ki monthly",
+  "kist hai. <speed ratio=\"0.88\"/>Har mahine ek fixed rakam deni",
+  "hoti hai. <break time=\"300ms\"/>Is mahine ki rakam Rs. 8,500 hai,",
+  "jo 15 tarikh tak deni hai.",
+  "Theek hai Rahul ji, main abhi SMS par",
+  "payment link bhej deti hoon. Us link se Rs.",
+  "8,500 pay kar sakte hain."
+ ],
+ "history": [
+  {
+   "role": "assistant",
+   "content": "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha."
+  },
+  {
+   "role": "user",
+   "content": "Haan bolo."
+  },
+  {
+   "role": "assistant",
+   "content": " Rahul ji, aapki personal loan ki EMI Rs. 8,500 is mahine ki 15 tarikh ko due hai. Kya aap aaj UPI se pay kar paayenge, ya main SMS par payment link bhej doon?"
+  },
+  {
+   "role": "user",
+   "content": "Hello? Aapki awaaz kat rahi hai, kuch clear nahi aaya."
+  },
+  {
+   "role": "assistant",
+   "content": " Rahul ji, aapki EMI Rs. 8,500 hai, 15 tarikh ko due hai. Aap UPI se pay kar sakte hain, ya main SMS par payment link bhej doon?"
+  },
+  {
+   "role": "user",
+   "content": "Haan, ab aa raha hai. Par ye EMI kis cheez ki hai? Main samjha nahi."
+  },
+  {
+   "role": "assistant",
+   "content": " Ye aapke personal loan ki monthly kist hai. Har mahine ek fixed rakam deni hoti hai. Is mahine ki rakam Rs. 8,500 hai, jo 15 tarikh tak deni hai."
+  },
+  {
+   "role": "user",
+   "content": "Achha, theek hai. UPI link bhej do."
+  },
+  {
+   "role": "assistant",
+   "content": " Theek hai Rahul ji, main abhi SMS par payment link bhej deti hoon. Us link se Rs. 8,500 pay kar sakte hain."
+  }
+ ]
+}

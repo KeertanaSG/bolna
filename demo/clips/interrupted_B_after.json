@@ -1,0 +1,95 @@
+{
+ "wav": "demo/clips/interrupted_B_after.wav",
+ "turns": [
+  {
+   "caller": "Haan bolo, meeting mein hoon, jaldi.",
+   "started": 9.9,
+   "seconds": 2.0
+  },
+  {
+   "caller": "Dekho, job chali gayi last month. Abhi nahi ho payega.",
+   "started": 24.22,
+   "seconds": 2.93
+  },
+  {
+   "caller": "Okay. Date aage kar do please.",
+   "started": 32.04,
+   "seconds": 2.14
+  },
+  {
+   "caller": "Aur please, din mein paanch baar call mat karo.",
+   "started": 45.38,
+   "seconds": 2.14
+  }
+ ],
+ "states": [
+  "hurried",
+  "distressed",
+  null,
+  "annoyed"
+ ],
+ "clears": [
+  33.46637391600234
+ ],
+ "llm_wrote": [
+  "<<hurried>>Rahul ji, aapki Rs. 8,500 EMI 15tarikh ko due hai. Abhi UPI se ya SMS payment linkse pay kar sakte hain, kaunsa theekrahega?",
+  "<<distressed>>Rahul ji, job jaana bahut mushkilhota hai, mujhe sunkar afsos hua. Aapchahein toh hum dekh sakte hain ki EMI ki duedate aage badhai ja sakti hai ya nahi.",
+  "Ji Rahul ji, main check karti hoon ki EMI ki due dateaage ho sakti hai ya nahi. Aap kis tarikhtak pay kar sakte hain?",
+  "<<annoyed>> Ji Rahul ji, maafi chahtihoon. Kya main kisi aur time par call karun, yaabhi rok doon?"
+ ],
+ "voice": [
+  "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha.",
+  "<speed ratio=\"1.12\"/>Rahul ji, aapki Rs. 8,500 EMI 15",
+  "tarikh ko due hai. Abhi UPI se ya SMS payment link",
+  "se pay kar sakte hain, kaunsa theek",
+  "rahega?",
+  "<speed ratio=\"0.85\"/><volume ratio=\"0.85\"/>Rahul ji, job jaana bahut mushkil",
+  "hota hai, mujhe sunkar afsos hua. <break time=\"450ms\"/><speed ratio=\"0.92\"/><volume ratio=\"1.0\"/>Aap",
+  "chahein toh hum dekh sakte hain ki EMI ki due",
+  "date aage badhai ja sakti hai ya nahi.",
+  "Ji Rahul ji, main check karti hoon ki EMI ki due date",
+  "aage ho sakti hai ya nahi. Aap kis tarikh",
+  "tak pay kar sakte hain?",
+  "<speed ratio=\"0.95\"/><volume ratio=\"0.95\"/>Ji Rahul ji, maafi chahti",
+  "hoon. Kya main kisi aur time par call karun, ya",
+  "abhi rok doon?"
+ ],
+ "history": [
+  {
+   "role": "assistant",
+   "content": "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha."
+  },
+  {
+   "role": "user",
+   "content": "Haan bolo, meeting mein hoon, jaldi."
+  },
+  {
+   "role": "assistant",
+   "content": " Rahul ji, aapki Rs. 8,500 EMI 15 tarikh ko due hai. Abhi UPI se ya SMS payment link se pay kar sakte hain, kaunsa theek rahega?"
+  },
+  {
+   "role": "user",
+   "content": "Dekho, job chali gayi last month. Abhi nahi ho payega."
+  },
+  {
+   "role": "assistant",
+   "content": "Rahul ji, job jaana bahut mushkil hota hai,"
+  },
+  {
+   "role": "user",
+   "content": "Okay. Date aage kar do please."
+  },
+  {
+   "role": "assistant",
+   "content": " Ji Rahul ji, main check karti hoon ki EMI ki due date aage ho sakti hai ya nahi. Aap kis tarikh tak pay kar sakte hain?"
+  },
+  {
+   "role": "user",
+   "content": "Aur please, din mein paanch baar call mat karo."
+  },
+  {
+   "role": "assistant",
+   "content": " Ji Rahul ji, maafi chahti hoon. Kya main kisi aur time par call karun, ya abhi rok doon?"
+  }
+ ]
+}

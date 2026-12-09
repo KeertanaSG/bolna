@@ -1,0 +1,90 @@
+{
+ "wav": "demo/clips/moment_B_after.wav",
+ "turns": [
+  {
+   "caller": "Haan bolo, meeting mein hoon, jaldi.",
+   "started": 9.49,
+   "seconds": 2.0
+  },
+  {
+   "caller": "Dekho, job chali gayi last month. Abhi nahi ho payega.",
+   "started": 24.41,
+   "seconds": 3.53
+  },
+  {
+   "caller": "Okay. Date aage kar do please.",
+   "started": 45.61,
+   "seconds": 2.04
+  },
+  {
+   "caller": "Aur please, din mein paanch baar call mat karo.",
+   "started": 59.57,
+   "seconds": 2.09
+  }
+ ],
+ "states": [
+  "hurried",
+  "distressed",
+  null,
+  "annoyed"
+ ],
+ "clears": [],
+ "voice": [
+  "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha.",
+  "<speed ratio=\"1.12\"/>Rahul ji, aapki personal loan",
+  "ki EMI Rs. 8,500 15 tarikh ko due hai.",
+  "Abhi UPI se pay kar sakte hain, ya SMS",
+  "pe payment link bhej doon?",
+  "<speed ratio=\"0.85\"/><volume ratio=\"0.85\"/>Rahul ji, job jaana bahut",
+  "mushkil hota hai, mujhe afsos hai. <break time=\"450ms\"/><speed ratio=\"0.92\"/><volume ratio=\"1.0\"/>Agar",
+  "aap chahein, toh main check kar sakti hoon ki",
+  "EMI ki due date aage badhayi ja sakti hai ya",
+  "nahi.",
+  "Theek hai Rahul ji, main due date aage",
+  "karne ki request abhi note kar leti hoon.",
+  "Aap kaunsi tarikh pe EMI de sakte hain,",
+  "woh bata dijiye?",
+  "<speed ratio=\"0.95\"/><volume ratio=\"0.95\"/>Maaf kijiye Rahul ji, aapko baar baar call",
+  "gaya. Aap bataiye, kis time pe call karna",
+  "theek rahega, ya main abhi aur call nahi",
+  "karungi?"
+ ],
+ "history": [
+  {
+   "role": "assistant",
+   "content": "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha."
+  },
+  {
+   "role": "user",
+   "content": "Haan bolo, meeting mein hoon, jaldi."
+  },
+  {
+   "role": "assistant",
+   "content": " Rahul ji, aapki personal loan ki EMI Rs. 8,500 15 tarikh ko due hai. Abhi UPI se pay kar sakte hain, ya SMS pe payment link bhej doon?"
+  },
+  {
+   "role": "user",
+   "content": "Dekho, job chali gayi last month. Abhi nahi ho payega."
+  },
+  {
+   "role": "assistant",
+   "content": " Rahul ji, job jaana bahut mushkil hota hai, mujhe afsos hai. Agar aap chahein, toh main check kar sakti hoon ki EMI ki due date aage badhayi ja sakti hai ya nahi."
+  },
+  {
+   "role": "user",
+   "content": "Okay. Date aage kar do please."
+  },
+  {
+   "role": "assistant",
+   "content": " Theek hai Rahul ji, main due date aage karne ki request abhi note kar leti hoon. Aap kaunsi tarikh pe EMI de sakte hain, woh bata dijiye?"
+  },
+  {
+   "role": "user",
+   "content": "Aur please, din mein paanch baar call mat karo."
+  },
+  {
+   "role": "assistant",
+   "content": " Maaf kijiye Rahul ji, aapko baar baar call gaya. Aap bataiye, kis time pe call karna theek rahega, ya main abhi aur call nahi karungi?"
+  }
+ ]
+}

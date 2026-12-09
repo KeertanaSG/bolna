@@ -1,0 +1,88 @@
+{
+ "wav": "demo/clips/moment_B_before.wav",
+ "turns": [
+  {
+   "caller": "Haan bolo, meeting mein hoon, jaldi.",
+   "started": 8.89,
+   "seconds": 2.14
+  },
+  {
+   "caller": "Dekho, job chali gayi last month. Abhi nahi ho payega.",
+   "started": 32.12,
+   "seconds": 3.11
+  },
+  {
+   "caller": "Okay. Date aage kar do please.",
+   "started": 49.97,
+   "seconds": 1.76
+  },
+  {
+   "caller": "Aur please, din mein paanch baar call mat karo.",
+   "started": 66.17,
+   "seconds": 2.32
+  }
+ ],
+ "states": [],
+ "clears": [],
+ "voice": [
+  "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha.",
+  "Theek hai Rahul ji, main jaldi se",
+  "batati hoon. Aapki personal loan ki EMI Rs.",
+  "8,500 hai, aur 15 tarikh ko due hai.",
+  "Aap UPI se pay kar sakte hain, ya main SMS",
+  "pe payment link bhej sakti hoon. Kaunsa option",
+  "theek rahega?",
+  "Ji Rahul ji, samajh sakti hoon, mushkil",
+  "waqt hai. Kya main aapki due date aage",
+  "badhane ke liye check kar sakti hoon? Ya",
+  "aap kisi aur time pe call back",
+  "chahenge?",
+  "Theek hai Rahul ji, main due date aage badhane",
+  "ka request note kar leti hoon. Aapko",
+  "confirmation SMS se milega. Kya main ye",
+  "SMS aapke registered number pe bhej",
+  "doon?",
+  "Ji Rahul ji, bilkul, aage se bahut kam call",
+  "karenge. Aap ek baar confirm kar dijiye,",
+  "kya SMS aapke registered number pe bhej",
+  "doon?"
+ ],
+ "history": [
+  {
+   "role": "assistant",
+   "content": "Namaste Rahul ji, main Priya bol rahi hoon Sahayak Finance se. Aapki EMI ke baare mein call kiya tha."
+  },
+  {
+   "role": "user",
+   "content": "Haan bolo, meeting mein hoon, jaldi."
+  },
+  {
+   "role": "assistant",
+   "content": " Theek hai Rahul ji, main jaldi se batati hoon. Aapki personal loan ki EMI Rs. 8,500 hai, aur 15 tarikh ko due hai. Aap UPI se pay kar sakte hain, ya main SMS pe payment link bhej sakti hoon. Kaunsa option theek rahega?"
+  },
+  {
+   "role": "user",
+   "content": "Dekho, job chali gayi last month. Abhi nahi ho payega."
+  },
+  {
+   "role": "assistant",
+   "content": " Ji Rahul ji, samajh sakti hoon, mushkil waqt hai. Kya main aapki due date aage badhane ke liye check kar sakti hoon? Ya aap kisi aur time pe call back chahenge?"
+  },
+  {
+   "role": "user",
+   "content": "Okay. Date aage kar do please."
+  },
+  {
+   "role": "assistant",
+   "content": " Theek hai Rahul ji, main due date aage badhane ka request note kar leti hoon. Aapko confirmation SMS se milega. Kya main ye SMS aapke registered number pe bhej doon?"
+  },
+  {
+   "role": "user",
+   "content": "Aur please, din mein paanch baar call mat karo."
+  },
+  {
+   "role": "assistant",
+   "content": " Ji Rahul ji, bilkul, aage se bahut kam call karenge. Aap ek baar confirm kar dijiye, kya SMS aapke registered number pe bhej doon?"
+  }
+ ]
+}
