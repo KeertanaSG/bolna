@@ -52,7 +52,8 @@ on *why* the caller said it.
 ## What's still unsolved
 - **Only tested with Claude Haiku 5.5**, a small, fast model, because it was the only LLM I had access to for this. The
   accuracy numbers are Haiku's; larger models weren't tried. Nothing in the design depends on a particular model.
-- Defaults are mild on purpose and need tuning by ear; `<emotion>` showed no measurable effect.
+- Defaults are mild on purpose and need tuning by ear. `<emotion>` is supported as an opt-in setting but unused by
+  default: it didn't change pace or loudness, and I didn't check its effect on voice character.
 - The state comes from words only, so a caller who *sounds* rushed isn't caught. Pace matching is the next step.
 - Someone else's hardship is sometimes read as the caller's distress (about 5–7% on that look-alike).
 - Heard text is still an estimate; only Cartesia renders delivery; the five states are fixed in code; "then it waits"
