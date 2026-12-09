@@ -9,8 +9,7 @@ One feature, opt-in per agent (`task_config.expressive_delivery: true`), plus on
   [feature](https://github.com/KeertanaSG/bolna/blob/takehome/expressive-delivery/tests/test_expressive_delivery.py),
   [web fix](https://github.com/KeertanaSG/bolna/blob/takehome/expressive-delivery/tests/test_web_output_handler_duration.py)).
 - **Audio and the interrupted turn:** `demo/clips/` in this zip (also
-  [on the branch](https://github.com/KeertanaSG/bolna/tree/takehome/expressive-delivery/demo/clips)). The full
-  write-up is `NOTES_DETAILS.md`.
+  [on the branch](https://github.com/KeertanaSG/bolna/tree/takehome/expressive-delivery/demo/clips)).
 
 ## Which moments, and why
 Both are everyday on Indian outbound calls, costly when wrong, and beyond a keyword rule: the right delivery depends
