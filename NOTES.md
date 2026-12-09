@@ -1,8 +1,16 @@
 # Notes: an agent that sounds right in the moment
 
 One feature, opt-in per agent (`task_config.expressive_delivery: true`), plus one small, separate bolna bug fix.
-Clips and the interrupted turn are in `demo/clips/`; the full write-up is in `NOTES_DETAILS.md`.
-Tests, from the repo root: `pytest tests/test_expressive_delivery.py tests/test_web_output_handler_duration.py`
+
+- **Code:** branch [`takehome/expressive-delivery`](https://github.com/KeertanaSG/bolna/tree/takehome/expressive-delivery)
+  on my fork; [all changes vs master](https://github.com/KeertanaSG/bolna/compare/master...takehome/expressive-delivery).
+- **Tests**, one command from the repo root:
+  `pytest tests/test_expressive_delivery.py tests/test_web_output_handler_duration.py` (44 tests:
+  [feature](https://github.com/KeertanaSG/bolna/blob/takehome/expressive-delivery/tests/test_expressive_delivery.py),
+  [web fix](https://github.com/KeertanaSG/bolna/blob/takehome/expressive-delivery/tests/test_web_output_handler_duration.py)).
+- **Audio and the interrupted turn:** `demo/clips/` in this zip (also
+  [on the branch](https://github.com/KeertanaSG/bolna/tree/takehome/expressive-delivery/demo/clips)). The full
+  write-up is `NOTES_DETAILS.md`.
 
 ## Which moments, and why
 Both are everyday on Indian outbound calls, costly when wrong, and beyond a keyword rule: the right delivery depends
