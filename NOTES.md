@@ -37,6 +37,15 @@ on *why* the caller said it.
   reply's timeline (slow stretches, silent beats) instead of a flat characters-per-second split.
 
 ## What didn't work, and what I changed
+- **Three designs, each built and tested before the next.** (1) Regex rules on the caller's words, setting one speed
+  per reply: dropped because rules can't see *why* the caller said it, and the brief's own example changes delivery
+  within a reply. (2) The LLM writing inline prosody cues (`<<gentle>>`, `<<pause 400>>`) through the reply: it worked
+  end to end with 27 tests, but it asked the model to pick prosody, which models do less reliably than naming a
+  state. (3) This design, rebuilt from master: the LLM names the state, a per-agent policy performs it. The same state
+  always sounds the same, it tunes per voice without touching the prompt, and the LLM's judgment can be benchmarked on
+  its own: a 115-case bench plus an 80-case held-out set (next point).
+- **Before building, I spiked the voice** with a live Cartesia key to see what sonic-3 can change mid-reply, and
+  built a simulator that drives bolna's real call pipeline for the clips.
 - **Example phrases in the guide:** 55/60 recall, and a second "kya?" after a repeat came back cant_hear, so the agent
   repeated itself. States defined **by meaning:** 60/60, but 7/55 false positives. Each exclusion moved into its own
   state's line: 60/60 and 0/55. A held-out set written afterwards: 50/50 and 2/30.
